@@ -1,0 +1,28 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/artist/edit/<%= data.id %>" method="POST">
+    <table>
+        <tr>
+            <th>項目</th>
+            <th>データ</th>
+        </tr>
+        <tr>
+            <td>アーティスト名</td>
+            <td><input type="text" name="name" value="<%= data.name %>"></td>
+        </tr>
+        <tr>
+            <td>詳細</td>
+            <td><input type="text" name="detail" value="<%= data.detail %>"></td>
+        </tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/artist/detail/<%= data.id %>">戻る</a>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>楽曲</title>
+</head>
+<body>
+  <h2>楽曲の追加</h2>
+  <form action="/music/add" method="POST">
+    <table>
+        <tr>
+            <th>項目</th>
+            <th>データ</th>
+        </tr>
+        <tr>
+            <td>楽曲名</td>
+            <td><input type="text" name="name"></td>
+        </tr>
+        <tr>
+            <td>詳細</td>
+            <td><input type="text" name="detail"></td>
+        </tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/music">戻る</a>
+</body>
+</html>

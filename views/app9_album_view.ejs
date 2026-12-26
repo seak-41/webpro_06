@@ -1,0 +1,30 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>アルバム</title>
+</head>
+<body>
+  <h2>アルバムの一覧</h2>
+  <table>
+  <tr>
+    <th>ID</th>
+    <th>アルバム名</th>
+    <th></th>
+  </tr>
+    <% let number = 0 %>
+    <% for( let row of Object.values(data) ) { %>
+    <% if( row.artist == artist || artist == 0 ) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><%= row.name %></td>
+        <td><a href="/album/detail/<%= row.id %>">詳細</a></td>
+      </tr>
+    <% } %>
+    <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/album/add">追加</a>
+  <a href="/">戻る</a>
+</body>
+</html>

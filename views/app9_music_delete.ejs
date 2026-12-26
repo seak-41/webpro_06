@@ -1,0 +1,16 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の削除</h2>
+  <p>楽曲「<%= data.name %>」を本当に削除しますか？</p>
+  <form action="/music/delete/<%= data.id %>" method="POST">
+    <input type="hidden" name="id" value="<%= data.id %>">
+    <input type="submit" value="はい">
+  </form>
+  <a href="/music/detail/<%= data.id %>">戻る</a>
+</body>
+</html>

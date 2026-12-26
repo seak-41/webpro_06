@@ -1,0 +1,39 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr>
+        <th>項目</th>
+        <th>データ</th>
+    </tr>
+    <tr>
+        <td>ID</td>
+        <td><%= data.id %></td>
+    </tr>
+    <tr>
+        <td>アーティスト名</td>
+        <td><%= data.name %></td>
+    </tr>
+    <tr>
+        <td>詳細</td>
+        <td><%= data.detail %></td>
+    </tr>
+  </table>
+  <p>
+    <a href="/artist/edit/<%= data.id %>">編集</a>
+    <a href="/artist/delete/<%= data.id %>">削除</a>
+  </p>
+  <p>
+    <a href="/album/?artist=<%= data.id %>">アルバムを見る</a>
+    <a href="/music/?artist=<%= data.id %>">楽曲を見る</a>
+  </p>
+  <p>
+    <a href="/artist">戻る</a>
+  </p>
+</body>
+</html>
