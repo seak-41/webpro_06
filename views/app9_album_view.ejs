@@ -13,12 +13,14 @@
     <th></th>
   </tr>
     <% for( let row of Object.values(data) ) { %>
+    <% if( row.id != 0 ) { %>
     <% if( row.artistid == artistid || artistid == "all" ) { %>
       <tr>
         <td><%= row.id %></td>
         <td><%= row.name %></td>
         <td><a href="/album/detail/<%= row.id %>">詳細</a></td>
       </tr>
+    <% } %>
     <% } %>
     <% } %>
   </table>

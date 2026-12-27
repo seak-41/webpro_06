@@ -13,11 +13,13 @@
     <th></th>
   </tr>
     <% for( let row of Object.values(data) ) { %>
+    <% if( row.id != 0 ) { %>
       <tr>
         <td><%= row.id %></td>
         <td><%= row.name %></td>
         <td><a href="/artist/detail/<%= row.id %>">詳細</a></td>
       </tr>
+    <% } %>
     <% } %>
   </table>
   <p><a href="/artist/add">追加</a></p>
