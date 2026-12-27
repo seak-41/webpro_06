@@ -102,6 +102,10 @@ app.get("/artist/delete/:id", (req, res) => {
     res.render('app9_artist_delete', {data:current_data})
 })
 
+app.post("/artist/delete/0", (req, res) => {
+    res.status(400).send('削除できません');
+})
+
 app.post("/artist/delete/:id", (req, res) => {
     const deleted_id = String(req.params.id);
     delete artist[deleted_id];
@@ -173,6 +177,10 @@ app.get("/album/delete/:id", (req, res) => {
     const current_id = req.params.id;
     const detail = album[current_id];
     res.render('app9_album_delete', {data:detail})
+})
+
+app.post("/artist/delete/0", (req, res) => {
+    res.status(400).send('削除できません');
 })
 
 app.post("/album/delete/:id", (req, res) => {
