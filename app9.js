@@ -54,6 +54,9 @@ app.post("/clear", (req, res) => {
     artist = clear.artist;
     album = clear.album;
     music = clear.music;
+    artist_last_id = 0;
+    album_last_id = 0;
+    music_last_id = 0;
     res.redirect("/")
 })
 
@@ -173,7 +176,7 @@ app.get("/album/edit/:id", (req, res) => {
     else {res.status(400).send('存在しないIDです');}
 })
 
-app.post("/artist/edit/0", (req, res) => {
+app.post("/album/edit/0", (req, res) => {
     res.status(400).send('このデータは編集できません');
 })
 
@@ -193,7 +196,7 @@ app.get("/album/delete/:id", (req, res) => {
     else {res.status(400).send('存在しないIDです');}
 })
 
-app.post("/artist/delete/0", (req, res) => {
+app.post("/album/delete/0", (req, res) => {
     res.status(400).send('このデータは削除できません');
 })
 
