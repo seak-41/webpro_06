@@ -17,11 +17,11 @@
     </tr>
     <tr>
         <td>アーティスト名</td>
-        <td><a href="/artist/detail/<%= data.artistid %>"> <%= artistname %> </a></td>
+        <td><% if( data.artistid != 0 ) { %><a href="/artist/detail/<%= data.artistid %>"><% } %> <%= artistname %> </a></td>
     </tr>
     <tr>
         <td>アルバム名</td>
-        <td><a href="/album/detail/<%= data.albumid %>"> <%= albumname %> </a></td>
+        <td><% if( data.albumtid != 0 ) { %><a href="/album/detail/<%= data.albumid %>"><% } %> <%= albumname %> </a></td>
     </tr>
     <tr>
         <td>楽曲名</td>

@@ -17,7 +17,7 @@
     </tr>
     <tr>
         <td>アーティスト名</td>
-        <td><a href="/artist/detail/<%= data.artistid %>"> <%= artistname %> </a></td>
+        <td><% if( data.artistid != 0 ) { %><a href="/artist/detail/<%= data.artistid %>"><% } %> <%= artistname %> </a></td>
     </tr>
     <tr>
         <td>アルバム名</td>

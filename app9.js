@@ -23,19 +23,19 @@ let album = {
         "2":{ id:"2", name:"シフォン主義", artistid:"2", detail:"2007年6月15日に自主制作盤として発表された相対性理論のファーストアルバム。" }
 };
 let music = {
-        "1":{ id:"1", name:"三日月サンセット", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの1曲目。" },
-        "2":{ id:"2", name:"インナーワールド", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの2曲目。" },
-        "3":{ id:"3", name:"あめふら", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの3曲目。" },
-        "4":{ id:"4", name:"GO TO THE FUTURE", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの4曲目。" },
-        "5":{ id:"5", name:"フクロウ", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの5曲目。" },
-        "6":{ id:"6", name:"開花", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの6曲目。" },
-        "7":{ id:"7", name:"白波トップウォーター", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの7曲目。" },
-        "8":{ id:"8", name:"夜の東側", artistid:"1", albumid:"1", detail:"アルバムGO TO THE FUTUREの8曲目。" },
-        "9":{ id:"9", name:"スマトラ警備隊", artistid:"2", albumid:"2", detail:"アルバム シフォン主義の1曲目。" },
-        "10":{ id:"10", name:"LOVEずっきゅん", artistid:"2", albumid:"2", detail:"アルバム シフォン主義の2曲目。" },
-        "11":{ id:"11", name:"夏の黄金比", artistid:"2", albumid:"2", detail:"アルバム シフォン主義の3曲目。" },
-        "12":{ id:"12", name:"おはようオーパーツ", artistid:"2", albumid:"2", detail:"アルバム シフォン主義の4曲目。" },
-        "13":{ id:"13", name:"元素紀行", artistid:"2", albumid:"2", detail:"アルバム シフォン主義の5曲目。" }
+        "1":{ id:"1", name:"三日月サンセット", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の1曲目。" },
+        "2":{ id:"2", name:"インナーワールド", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の2曲目。" },
+        "3":{ id:"3", name:"あめふら", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の3曲目。" },
+        "4":{ id:"4", name:"GO TO THE FUTURE", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の4曲目。" },
+        "5":{ id:"5", name:"フクロウ", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の5曲目。" },
+        "6":{ id:"6", name:"開花", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の6曲目。" },
+        "7":{ id:"7", name:"白波トップウォーター", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の7曲目。" },
+        "8":{ id:"8", name:"夜の東側", artistid:"1", albumid:"1", detail:"アルバム「GO TO THE FUTURE」の8曲目。" },
+        "9":{ id:"9", name:"スマトラ警備隊", artistid:"2", albumid:"2", detail:"アルバム「シフォン主義」の1曲目。" },
+        "10":{ id:"10", name:"LOVEずっきゅん", artistid:"2", albumid:"2", detail:"アルバム「シフォン主義」の2曲目。" },
+        "11":{ id:"11", name:"夏の黄金比", artistid:"2", albumid:"2", detail:"アルバム「シフォン主義」の3曲目。" },
+        "12":{ id:"12", name:"おはようオーパーツ", artistid:"2", albumid:"2", detail:"アルバム「シフォン主義」の4曲目。" },
+        "13":{ id:"13", name:"元素紀行", artistid:"2", albumid:"2", detail:"アルバム「シフォン主義」の5曲目。" }
 };
 
 let artist_last_id = 2;
@@ -130,7 +130,13 @@ app.get("/album", (req, res) => {
 app.get("/album/detail/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = album[current_id];
-    const current_artistname = "アーティスト"; //artistname
+    //artistnameの取得
+    let current_artistname = "";
+    for (let row of Object.values(artist)) {
+        if (row.id == album[current_id].artistid) {
+            current_artistname = row.name
+        }
+    }
     res.render('app9_album_detail', {data:current_data, artistname:current_artistname}) //アーティストの閲覧用にartistnameを渡す
 })
 
