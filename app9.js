@@ -80,7 +80,7 @@ app.post("/artist/add", (req, res) => {
     const added_name = String(req.body.name);
     const added_detail = String(req.body.detail);
     artist[added_id] = {id:added_id, name:added_name, detail:added_detail};
-    res.redirect("/artist")
+    res.redirect(`/artist/detail/${added_id}`)
 })
 
 app.get("/artist/edit/:id", (req, res) => {
@@ -99,7 +99,7 @@ app.post("/artist/edit/:id", (req, res) => {
     const edited_name = String(req.body.name);
     const edited_detail = String(req.body.detail);
     artist[edited_id] = {id:edited_id, name:edited_name, detail:edited_detail};
-    res.redirect("/artist")
+    res.redirect(`/artist/detail/${edited_id}`)
 })
 
 app.get("/artist/delete/:id", (req, res) => {
@@ -163,7 +163,7 @@ app.post("/album/add", (req, res) => {
     const added_artistid = String(req.body.artistid); //アーティストの編集反映
     const added_detail = String(req.body.detail);
     album[added_id] = {id:added_id, name:added_name, artistid:added_artistid, detail:added_detail}; //アーティストの編集反映
-    res.redirect("/album")
+    res.redirect(`/album/detail/${added_id}`)
 })
 
 app.get("/album/edit/:id", (req, res) => {
@@ -183,7 +183,7 @@ app.post("/album/edit/:id", (req, res) => {
     const edited_artistid = String(req.body.artistid); //アーティストの編集反映
     const edited_detail = String(req.body.detail);
     album[edited_id] = {id:edited_id, name:edited_name, artistid:edited_artistid, detail:edited_detail}; //アーティストの編集反映
-    res.redirect("/album")
+    res.redirect(`/album/detail/${edited_id}`)
 })
 
 app.get("/album/delete/:id", (req, res) => {
@@ -253,7 +253,7 @@ app.post("/music/add", (req, res) => {
     const added_albumid = String(req.body.albumid);
     const added_detail = String(req.body.detail);
     music[added_id] = {id:added_id, name:added_name, artistid:added_artistid, albumid:added_albumid, detail:added_detail};
-    res.redirect("/music")
+    res.redirect(`/music/detail/${added_id}`)
 })
 
 app.get("/music/edit/:id", (req, res) => {
@@ -270,7 +270,7 @@ app.post("/music/edit/:id", (req, res) => {
     const edited_albumid = String(req.body.albumid);
     const edited_detail = String(req.body.detail);
     music[edited_id] = {id:edited_id, name:edited_name, artistid:edited_artistid, albumid:edited_albumid, detail:edited_detail};
-    res.redirect("/music")
+    res.redirect(`/music/detail/${edited_id}`)
 })
 
 app.get("/music/delete/:id", (req, res) => {
