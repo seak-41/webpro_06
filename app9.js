@@ -66,7 +66,8 @@ app.get("/artist", (req, res) => {
 app.get("/artist/detail/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = artist[current_id];
-    res.render('app9_artist_detail', {data:current_data})
+    if (current_data) {res.render('app9_artist_detail', {data:current_data})}
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.get("/artist/add", (req, res) => {
@@ -85,7 +86,12 @@ app.post("/artist/add", (req, res) => {
 app.get("/artist/edit/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = artist[current_id];
-    res.render('app9_artist_edit', {data:current_data})
+    if (current_data) {res.render('app9_artist_edit', {data:current_data})}
+    else {res.status(400).send('存在しないIDです');}
+})
+
+app.post("/artist/edit/0", (req, res) => {
+    res.status(400).send('このデータは編集できません');
 })
 
 app.post("/artist/edit/:id", (req, res) => {
@@ -99,11 +105,12 @@ app.post("/artist/edit/:id", (req, res) => {
 app.get("/artist/delete/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = artist[current_id];
-    res.render('app9_artist_delete', {data:current_data})
+    if (current_data) {res.render('app9_artist_delete', {data:current_data})}
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.post("/artist/delete/0", (req, res) => {
-    res.status(400).send('削除できません');
+    res.status(400).send('このデータは削除できません');
 })
 
 app.post("/artist/delete/:id", (req, res) => {
@@ -141,7 +148,8 @@ app.get("/album/detail/:id", (req, res) => {
             current_artistname = row.name
         }
     }
-    res.render('app9_album_detail', {data:current_data, artistname:current_artistname}) //アーティストの閲覧用にartistnameを渡す
+    if (current_data) {res.render('app9_album_detail', {data:current_data, artistname:current_artistname})} //アーティストの閲覧用にartistnameを渡す
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.get("/album/add", (req, res) => {
@@ -161,7 +169,12 @@ app.post("/album/add", (req, res) => {
 app.get("/album/edit/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = album[current_id];
-    res.render('app9_album_edit', {data:current_data, artist:artist}) //アーティストの編集用にartistを渡す
+    if (current_data) {res.render('app9_album_edit', {data:current_data, artist:artist})} //アーティストの編集用にartistを渡す
+    else {res.status(400).send('存在しないIDです');}
+})
+
+app.post("/artist/edit/0", (req, res) => {
+    res.status(400).send('このデータは編集できません');
 })
 
 app.post("/album/edit/:id", (req, res) => {
@@ -176,11 +189,12 @@ app.post("/album/edit/:id", (req, res) => {
 app.get("/album/delete/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = album[current_id];
-    res.render('app9_album_delete', {data:current_data})
+    if (current_data) {res.render('app9_album_delete', {data:current_data})}
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.post("/artist/delete/0", (req, res) => {
-    res.status(400).send('削除できません');
+    res.status(400).send('このデータは削除できません');
 })
 
 app.post("/album/delete/:id", (req, res) => {
@@ -223,7 +237,8 @@ app.get("/music/detail/:id", (req, res) => {
             current_albumname = row.name
         }
     }
-    res.render('app9_music_detail', {data:current_data, artistname:current_artistname, albumname:current_albumname})
+    if (current_data) {res.render('app9_music_detail', {data:current_data, artistname:current_artistname, albumname:current_albumname})}
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.get("/music/add", (req, res) => {
@@ -244,7 +259,8 @@ app.post("/music/add", (req, res) => {
 app.get("/music/edit/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = music[current_id];
-    res.render('app9_music_edit', {data:current_data, artist:artist, album:album}) //アーティストの編集用にartist，アルバムの編集用にalbumを渡す
+    if (current_data)  {res.render('app9_music_edit', {data:current_data, artist:artist, album:album})} //アーティストの編集用にartist，アルバムの編集用にalbumを渡す
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.post("/music/edit/:id", (req, res) => {
@@ -260,7 +276,8 @@ app.post("/music/edit/:id", (req, res) => {
 app.get("/music/delete/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = music[current_id];
-    res.render('app9_music_delete', {data:current_data})
+    if (current_data) {res.render('app9_music_delete', {data:current_data})}
+    else {res.status(400).send('存在しないIDです');}
 })
 
 app.post("/music/delete/:id", (req, res) => {
