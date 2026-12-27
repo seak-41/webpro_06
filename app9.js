@@ -160,8 +160,8 @@ app.post("/album/add", (req, res) => {
 
 app.get("/album/edit/:id", (req, res) => {
     const current_id = req.params.id;
-    const detail = album[current_id];
-    res.render('app9_album_edit', {data:detail, artist:artist}) //アーティストの編集用にartistを渡す
+    const current_data = album[current_id];
+    res.render('app9_album_edit', {data:current_data, artist:artist}) //アーティストの編集用にartistを渡す
 })
 
 app.post("/album/edit/:id", (req, res) => {
@@ -175,8 +175,8 @@ app.post("/album/edit/:id", (req, res) => {
 
 app.get("/album/delete/:id", (req, res) => {
     const current_id = req.params.id;
-    const detail = album[current_id];
-    res.render('app9_album_delete', {data:detail})
+    const current_data = album[current_id];
+    res.render('app9_album_delete', {data:current_data})
 })
 
 app.post("/artist/delete/0", (req, res) => {
