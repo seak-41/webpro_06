@@ -13,7 +13,7 @@
     <th></th>
   </tr>
     <% for( let row of Object.values(data) ) { %>
-    <% if( row.artist == artist || artist == "all" ) { %>
+    <% if( row.artistid == artistid || artistid == "all" ) { %>
       <tr>
         <td><%= row.id %></td>
         <td><%= row.name %></td>
