@@ -12,17 +12,15 @@
     <th>アーティスト名</th>
     <th></th>
   </tr>
-    <% let number = 0 %>
     <% for( let row of Object.values(data) ) { %>
       <tr>
         <td><%= row.id %></td>
         <td><%= row.name %></td>
         <td><a href="/artist/detail/<%= row.id %>">詳細</a></td>
       </tr>
-    <% number += 1 %>
     <% } %>
   </table>
-  <a href="/artist/add">追加</a>
-  <a href="/">戻る</a>
+  <p><a href="/artist/add">追加</a></p>
+  <p><a href="/">サービスの一覧へ</a></p>
 </body>
 </html>

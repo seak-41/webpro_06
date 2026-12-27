@@ -20,6 +20,14 @@
         <td><%= data.name %></td>
     </tr>
     <tr>
+        <td>アルバム</td>
+        <td><a href="/album/?artist=<%= data.id %>">アルバムの一覧</a></td>
+    </tr>
+    <tr>
+        <td>楽曲</td>
+        <td><a href="/music/?artist=<%= data.id %>">楽曲の一覧</a></td>
+    </tr>
+    <tr>
         <td>詳細</td>
         <td><%= data.detail %></td>
     </tr>
@@ -29,11 +37,7 @@
     <a href="/artist/delete/<%= data.id %>">削除</a>
   </p>
   <p>
-    <a href="/album/?artist=<%= data.id %>">アルバムを見る</a>
-    <a href="/music/?artist=<%= data.id %>">楽曲を見る</a>
-  </p>
-  <p>
-    <a href="/artist">戻る</a>
+    <a href="/artist">アーティストの一覧へ</a>
   </p>
 </body>
 </html>

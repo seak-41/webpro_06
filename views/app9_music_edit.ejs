@@ -20,9 +20,37 @@
             <td>詳細</td>
             <td><input type="text" name="detail" value="<%= data.detail %>"></td>
         </tr>
+        <tr>
+            <td>アーティスト</td>
+            <td>
+              <select name="artist">
+                <option value="0" <% if(data.artist==0){ %> selected <% } %>>
+                  未設定
+                </option>
+                <% for( let row of Object.values(artist) ) { %>
+                <option value="<%= row.id %>" <% if(data.artist==row.id){ %> selected <% } %>>
+                  <%= row.name %>（ID: <%= row.id %>）
+                </option>
+                <% } %>
+            </td>
+        </tr>
+        <tr>
+            <td>アルバム</td>
+            <td>
+              <select name="album">
+                <option value="0" <% if(data.artist==0){ %> selected <% } %>>
+                  未設定
+                </option>
+                <% for( let row of Object.values(album) ) { %>
+                <option value="<%= row.id %>" <% if(data.album==row.id){ %> selected <% } %>>
+                  <%= row.name %>（ID: <%= row.id %>）
+                </option>
+                <% } %>
+            </td>
+        </tr>
     </table>
     <input type="submit" value="登録">
   </form>
-  <a href="/music/detail/<%= data.id %>">戻る</a>
+  <p><a href="/music/detail/<%= data.id %>">戻る</a></p>
 </body>
 </html>

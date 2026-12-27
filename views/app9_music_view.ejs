@@ -12,19 +12,17 @@
     <th>楽曲名</th>
     <th></th>
   </tr>
-    <% let number = 0 %>
     <% for( let row of Object.values(data) ) { %>
-    <% if( row.artist == artist || row.album == album || (artist==0 && album==0) ) { %>
+    <% if( row.artist == artist || row.album == album || (artist=="all" && album=="all") ) { %>
       <tr>
         <td><%= row.id %></td>
         <td><%= row.name %></td>
         <td><a href="/music/detail/<%= row.id %>">詳細</a></td>
       </tr>
     <% } %> 
-    <% number += 1 %>
     <% } %>
   </table>
-  <a href="/music/add">追加</a>
-  <a href="/">戻る</a>
+  <p><a href="/music/add">追加</a></p>
+  <p><a href="/">サービスの一覧へ</a></p>
 </body>
 </html>

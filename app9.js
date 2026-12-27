@@ -6,11 +6,19 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended:true }));
 
+const clear = {
+    "artist":{ "0":{ id:"0", name:"未設定", detail:"" } },
+    "album":{ "0":{ id:"0", name:"未設定", artist:"0", detail:"" } },
+    "music":{}
+}
+
 let artist = {
+        "0":{ id:"0", name:"未設定", detail:"" },
         "1":{ id:"1", name:"サカナクション", detail:"文学性の高い歌詞とEDMやロックを融合させたサウンド、そして最先端の演出によるライブパフォーマンスで人気を誇る日本の5人組ロックバンド。" },
         "2":{ id:"2", name:"相対性理論", detail:"脱力感のあるボーカルと中毒性の高い詞曲・実験的サウンドが光る日本のポップ／オルタナティヴ・ロックバンド。" }
 };
 let album = {
+        "0":{ id:"0", name:"未設定", artist:"0", detail:"" },
         "1":{ id:"1", name:"GO TO THE FUTURE", artist:"1", detail:"2007年5月9日にリリースされたサカナクションのファーストアルバム。" },
         "2":{ id:"2", name:"シフォン主義", artist:"2", detail:"2007年6月15日に自主制作盤として発表された相対性理論のファーストアルバム。" }
 };
@@ -38,7 +46,16 @@ app.get("/", (req, res) => {
     res.render('app9_home')
 })
 
+app.get("/clear", (req, res) => {
+    res.render('app9_clear')
+})
 
+app.post("/clear", (req, res) => {
+    artist = clear["artist"];
+    album = clear["album"];
+    music = clear["music"];
+    res.redirect("/")
+})
 
 //artist
 
@@ -47,8 +64,8 @@ app.get("/artist", (req, res) => {
 })
 
 app.get("/artist/detail/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = artist[id];
+    const current_id = req.params.id;
+    const detail = artist[current_id];
     res.render('app9_artist_detail', {data:detail})
 })
 
@@ -58,94 +75,109 @@ app.get("/artist/add", (req, res) => {
 
 app.post("/artist/add", (req, res) => {
     artist_last_id += 1;
-    const id = String(artist_last_id);
-    const name = String(req.body.name);
-    const detail = String(req.body.detail);
-    artist[id] = {id:id, name:name, detail:detail};
-    console.log(artist);
+    const add_id = String(artist_last_id);
+    const add_name = String(req.body.name);
+    const add_detail = String(req.body.detail);
+    artist[add_id] = {id:add_id, name:add_name, detail:add_detail};
     res.redirect("/artist")
 })
 
 app.get("/artist/edit/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = artist[id];
+    const current_id = req.params.id;
+    const detail = artist[current_id];
     res.render('app9_artist_edit', {data:detail})
 })
 
 app.post("/artist/edit/:id", (req, res) => {
-    const id = req.params.id;
-    artist[id].id = String(req.params.id);
-    artist[id].name = String(req.body.name);
-    artist[id].detail = String(req.body.detail);
-    console.log(artist);
+    const edit_id = String(req.params.id);
+    const edit_name = String(req.body.name);
+    const edit_detail = String(req.body.detail);
+    artist[edit_id] = {id:edit_id, name:edit_name, detail:edit_detail};
     res.redirect("/artist")
 })
 
 app.get("/artist/delete/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = artist[id];
+    const current_id = req.params.id;
+    const detail = artist[current_id];
     res.render('app9_artist_delete', {data:detail})
 })
 
 app.post("/artist/delete/:id", (req, res) => {
-    const id = String(req.params.id);
-    delete artist[id];
-    console.log(artist);
+    const delete_id = String(req.params.id);
+    delete artist[delete_id];
+    //artist以外のオブジェクトからも削除（未設定化）する
+    for (let row of Object.values(album)) {
+        if (row.artist == delete_id) {
+            album[row.id].artist = 0;
+        }
+    }
+    for (let row of Object.values(music)) {
+        if (row.artist == delete_id) {
+            music[row.id].artist = 0;
+        }
+    }
     res.redirect("/artist")
 })
 
 //album
 
 app.get("/album", (req, res) => {
-    let artist_q = req.query.artist;
-    if(!artist_q) artist_q = 0;
+    let artist_q = req.query.artist; //artistクエリを受け取る
+    if(!artist_q) artist_q = "all"; //artistクエリがない場合allとする
     res.render('app9_album_view', {data:album, artist:artist_q})
 })
 
 app.get("/album/detail/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = album[id];
-    res.render('app9_album_detail', {data:detail})
+    const current_id = req.params.id;
+    const detail = album[current_id];
+    const artistname = "アルバム"; //artistname
+    res.render('app9_album_detail', {data:detail, artist:artistname}) //アーティストの閲覧用にartistnameを渡す
 })
 
 app.get("/album/add", (req, res) => {
-    res.render('app9_album_add')
+    res.render('app9_album_add', {artist:artist}) //アーティストの編集用にartistを渡す
 })
 
 app.post("/album/add", (req, res) => {
     album_last_id += 1;
-    const id = String(album_last_id);
-    const name = String(req.body.name);
-    const detail = String(req.body.detail);
-    album[id] = {id:id, name:name, detail:detail};
-    console.log(album);
+    const add_id = String(album_last_id);
+    const add_name = String(req.body.name);
+    const add_artist = String(req.body.artist); //アーティストの編集反映
+    const add_detail = String(req.body.detail);
+    album[add_id] = {id:add_id, name:add_name, artist:add_artist, detail:add_detail}; //アーティストの編集反映
     res.redirect("/album")
 })
 
 app.get("/album/edit/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = album[id];
-    res.render('app9_album_edit', {data:detail})
+    const current_id = req.params.id;
+    const detail = album[current_id];
+    res.render('app9_album_edit', {data:detail, artist:artist}) //アーティストの編集用にartistを渡す
 })
 
 app.post("/album/edit/:id", (req, res) => {
-    const id = req.params.id;
-    album[id].id = String(req.params.id);
-    album[id].name = String(req.body.name);
-    album[id].detail = String(req.body.detail);
-    console.log(album);
+    const edit_id = String(req.params.id);
+    const edit_name = String(req.body.name);
+    const edit_artist = String(req.body.artist); //アーティストの編集反映
+    const edit_detail = String(req.body.detail);
+    album[edit_id] = {id:edit_id, name:edit_name, artist:edit_artist, detail:edit_detail}; //アーティストの編集反映
     res.redirect("/album")
 })
 
 app.get("/album/delete/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = album[id];
+    const current_id = req.params.id;
+    const detail = album[current_id];
     res.render('app9_album_delete', {data:detail})
 })
 
 app.post("/album/delete/:id", (req, res) => {
-    const id = String(req.params.id);
-    delete album[id];
+    const delete_id = String(req.params.id);
+    delete album[delete_id];
+    //album以外のオブジェクトからも削除（未設定化）する
+    for (let row of Object.values(music)) {
+        if (row.album == delete_id) {
+            music[row.id].album = 0;
+        }
+    }
     console.log(album);
     res.redirect("/album")
 })
@@ -153,57 +185,61 @@ app.post("/album/delete/:id", (req, res) => {
 //music
 
 app.get("/music", (req, res) => {
-    let artist_q = req.query.artist;
-    if(!artist_q) artist_q = 0;
-    let album_q = req.query.album;
-    if(!album_q) album_q = 0;
+    let artist_q = req.query.artist; //artistクエリを受け取る
+    if(!artist_q) artist_q = "all"; //artistクエリがない場合allとする
+    let album_q = req.query.album; //albumクエリを受け取る
+    if(!album_q) album_q = "all"; //albumクエリがない場合allとする
     res.render('app9_music_view', {data:music, artist:artist_q, album:album_q})
 })
 
 app.get("/music/detail/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = music[id];
-    res.render('app9_music_detail', {data:detail})
+    const current_id = req.params.id;
+    const detail = music[current_id];
+    const artistname = "アーティスト"; //artistname
+    const albumname = "アルバム"; //albumname
+    res.render('app9_music_detail', {data:detail, artist:artistname, album:albumname}) //アーティストの閲覧用にartistname，アルバムの閲覧用にalbumnameを渡す
 })
 
 app.get("/music/add", (req, res) => {
-    res.render('app9_music_add')
+    res.render('app9_music_add', {artist:artist, album:album}) //アーティストの編集用にartist，アルバムの編集用にalbumを渡す
 })
 
 app.post("/music/add", (req, res) => {
     music_last_id += 1;
-    const id = String(music_last_id);
-    const name = String(req.body.name);
-    const detail = String(req.body.detail);
-    music[id] = {id:id, name:name, detail:detail};
-    console.log(music);
+    const add_id = String(music_last_id);
+    const add_name = String(req.body.name);
+    const add_artist = String(req.body.artist);
+    const add_album = String(req.body.album);
+    const add_detail = String(req.body.detail);
+    music[add_id] = {id:add_id, name:add_name, artist:add_artist, album:add_album, detail:add_detail};
     res.redirect("/music")
 })
 
 app.get("/music/edit/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = music[id];
-    res.render('app9_music_edit', {data:detail})
+    const current_id = req.params.id;
+    const detail = music[current_id];
+    res.render('app9_music_edit', {data:detail, artist:artist, album:album}) //アーティストの編集用にartist，アルバムの編集用にalbumを渡す
 })
 
 app.post("/music/edit/:id", (req, res) => {
-    const id = req.params.id;
-    music[id].id = String(req.params.id);
-    music[id].name = String(req.body.name);
-    music[id].detail = String(req.body.detail);
-    console.log(music);
+    const edit_id = String(req.params.id);
+    const edit_name = String(req.body.name);
+    const edit_artist = String(req.body.artist);
+    const edit_album = String(req.body.album);
+    const edit_detail = String(req.body.detail);
+    music[edit_id] = {id:edit_id, name:edit_name, artist:edit_artist, album:edit_album, detail:edit_detail};
     res.redirect("/music")
 })
 
 app.get("/music/delete/:id", (req, res) => {
-    const id = req.params.id;
-    const detail = music[id];
+    const current_id = req.params.id;
+    const detail = music[current_id];
     res.render('app9_music_delete', {data:detail})
 })
 
 app.post("/music/delete/:id", (req, res) => {
-    const id = String(req.params.id);
-    delete music[id];
+    const delete_id = String(req.params.id);
+    delete music[delete_id];
     console.log(music);
     res.redirect("/music")
 })

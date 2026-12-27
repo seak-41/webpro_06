@@ -20,9 +20,23 @@
             <td>詳細</td>
             <td><input type="text" name="detail"></td>
         </tr>
+        <tr>
+            <td>アーティスト</td>
+            <td>
+              <select name="artist">
+                <option value="0" selected>
+                  未設定
+                </option>
+                <% for( let row of Object.values(artist) ) { %>
+                <option value="<%= row.id %>" >
+                  <%= row.name %>（ID: <%= row.id %>）
+                </option>
+                <% } %>
+            </td>
+        </tr>
     </table>
     <input type="submit" value="登録">
   </form>
-  <a href="/album">戻る</a>
+  <p><a href="/album">戻る</a></p>
 </body>
 </html>
