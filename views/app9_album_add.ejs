@@ -24,12 +24,9 @@
             <td>アーティスト</td>
             <td>
               <select name="artistid">
-                <option value="0" selected>
-                  未設定
-                </option>
                 <% for( let row of Object.values(artist) ) { %>
                 <option value="<%= row.id %>" >
-                  <%= row.name %>（ID: <%= row.id %>）
+                  <%= row.name %> <% if(row.id!=0){ %>（ID: <%= row.id %>）<% } %>
                 </option>
                 <% } %>
             </td>

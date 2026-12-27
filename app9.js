@@ -195,9 +195,21 @@ app.get("/music", (req, res) => {
 app.get("/music/detail/:id", (req, res) => {
     const current_id = req.params.id;
     const current_data = music[current_id];
-    const current_artistname = "アーティスト"; //artistname
-    const current_albumname = "アルバム"; //albumname
-    res.render('app9_music_detail', {data:current_data, artistname:current_artistname, albumname:current_albumname}) //アーティストの閲覧用にartistname，アルバムの閲覧用にalbumnameを渡す
+    //artistnameの取得
+    let current_artistname = "";
+    for (let row of Object.values(artist)) {
+        if (row.id == music[current_id].artistid) {
+            current_artistname = row.name
+        }
+    }
+    //albumnameの取得
+    let current_albumname = "";
+    for (let row of Object.values(album)) {
+        if (row.id == music[current_id].albumid) {
+            current_albumname = row.name
+        }
+    }
+    res.render('app9_music_detail', {data:current_data, artistname:current_artistname, albumname:current_albumname})
 })
 
 app.get("/music/add", (req, res) => {
